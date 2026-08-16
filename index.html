@@ -1,0 +1,513 @@
+{% extends "base.html" %}
+
+{% block title %}
+SmartCrop AI - Smart Crop Yield Prediction
+{% endblock %}
+
+{% block content %}
+
+<!-- =========================
+     HOME HERO SECTION
+========================= -->
+
+<section class="home-hero">
+
+    <div class="home-hero-content">
+
+        <div class="home-badge">
+            🌱 AI POWERED AGRICULTURE
+        </div>
+
+        <h1>
+            Smart Crop Yield
+            <span>Prediction System</span>
+        </h1>
+
+        <p>
+            Predict your crop yield using Artificial Intelligence,
+            Machine Learning, weather data and soil information.
+        </p>
+
+        <div class="home-buttons">
+
+            {% if session.get('user_id') %}
+
+            <a href="{{ url_for('dashboard') }}" class="home-primary-btn">
+                📊 Go to Dashboard
+            </a>
+
+            <a href="{{ url_for('reports') }}" class="home-secondary-btn">
+                📄 View Reports
+            </a>
+
+            {% else %}
+
+            <a href="{{ url_for('login') }}" class="home-primary-btn">
+                🔐 Login
+            </a>
+
+            <a href="{{ url_for('register') }}" class="home-secondary-btn">
+                🌾 Get Started
+            </a>
+
+            {% endif %}
+
+        </div>
+
+        <div class="home-features-small">
+
+            <div>
+                <strong>🌦️</strong>
+                <span>Weather Analysis</span>
+            </div>
+
+            <div>
+                <strong>🌱</strong>
+                <span>Crop Analysis</span>
+            </div>
+
+            <div>
+                <strong>🤖</strong>
+                <span>AI Prediction</span>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- RIGHT SIDE FARM ILLUSTRATION -->
+
+    <div class="home-hero-visual">
+
+        <div class="sun">
+            ☀️
+        </div>
+
+        <div class="floating-card weather-card">
+            <div class="floating-icon">
+                🌦️
+            </div>
+
+            <div>
+                <strong>Weather</strong>
+                <small>Live Data</small>
+            </div>
+        </div>
+
+
+        <div class="farm-scene">
+
+            <div class="cloud cloud-one">
+                ☁️
+            </div>
+
+            <div class="cloud cloud-two">
+                ☁️
+            </div>
+
+            <div class="mountain mountain-one"></div>
+
+            <div class="mountain mountain-two"></div>
+
+            <div class="field">
+
+                <div class="crop-row">
+                    🌱 🌱 🌱 🌱 🌱 🌱
+                </div>
+
+                <div class="crop-row">
+                    🌱 🌱 🌱 🌱 🌱 🌱
+                </div>
+
+                <div class="crop-row">
+                    🌾 🌾 🌾 🌾 🌾 🌾
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="floating-card prediction-card">
+
+            <div class="prediction-icon">
+                📈
+            </div>
+
+            <div>
+                <strong>AI Prediction</strong>
+
+                <small>
+                    Yield analysis ready
+                </small>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     FEATURES
+========================= -->
+
+<section class="home-section">
+
+    <div class="section-heading">
+
+        <div class="home-badge">
+            SMART TECHNOLOGY
+        </div>
+
+        <h2>
+            Everything You Need for
+            <span>Better Crop Decisions</span>
+        </h2>
+
+        <p>
+            Our system combines machine learning and agricultural
+            information to help farmers make data-driven decisions.
+        </p>
+
+    </div>
+
+
+    <div class="feature-grid">
+
+
+        <!-- FEATURE 1 -->
+
+        <div class="feature-card">
+
+            <div class="feature-icon green">
+                🤖
+            </div>
+
+            <h3>
+                AI Yield Prediction
+            </h3>
+
+            <p>
+                Random Forest machine learning predicts expected
+                crop yield based on agricultural parameters.
+            </p>
+
+        </div>
+
+
+        <!-- FEATURE 2 -->
+
+        <div class="feature-card">
+
+            <div class="feature-icon blue">
+                🌦️
+            </div>
+
+            <h3>
+                Weather Analysis
+            </h3>
+
+            <p>
+                Analyze temperature, rainfall, humidity and other
+                weather conditions affecting crop production.
+            </p>
+
+        </div>
+
+
+        <!-- FEATURE 3 -->
+
+        <div class="feature-card">
+
+            <div class="feature-icon orange">
+                🌱
+            </div>
+
+            <h3>
+                Soil Information
+            </h3>
+
+            <p>
+                Use soil characteristics such as pH, moisture and
+                nutrients for better crop analysis.
+            </p>
+
+        </div>
+
+
+        <!-- FEATURE 4 -->
+
+        <div class="feature-card">
+
+            <div class="feature-icon purple">
+                📊
+            </div>
+
+            <h3>
+                Prediction Reports
+            </h3>
+
+            <p>
+                Store predictions and view previous crop yield
+                results through detailed reports.
+            </p>
+
+        </div>
+
+
+        <!-- FEATURE 5 -->
+
+        <div class="feature-card">
+
+            <div class="feature-icon pink">
+                🎙️
+            </div>
+
+            <h3>
+                AI Voice Assistant
+            </h3>
+
+            <p>
+                Interact with SmartCrop AI using voice commands
+                and receive helpful agricultural guidance.
+            </p>
+
+        </div>
+
+
+        <!-- FEATURE 6 -->
+
+        <div class="feature-card">
+
+            <div class="feature-icon teal">
+                🔐
+            </div>
+
+            <h3>
+                Secure Farmer Login
+            </h3>
+
+            <p>
+                Farmer accounts allow users to securely manage
+                predictions, reports and crop information.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     HOW IT WORKS
+========================= -->
+
+<section class="how-section">
+
+    <div class="section-heading">
+
+        <div class="home-badge">
+            SIMPLE PROCESS
+        </div>
+
+        <h2>
+            How <span>SmartCrop AI</span> Works
+        </h2>
+
+    </div>
+
+
+    <div class="steps-container">
+
+        <div class="step-card">
+
+            <div class="step-number">
+                01
+            </div>
+
+            <div class="step-icon">
+                👤
+            </div>
+
+            <h3>
+                Register
+            </h3>
+
+            <p>
+                Create your farmer account and securely log in.
+            </p>
+
+        </div>
+
+
+        <div class="step-line"></div>
+
+
+        <div class="step-card">
+
+            <div class="step-number">
+                02
+            </div>
+
+            <div class="step-icon">
+                🌱
+            </div>
+
+            <h3>
+                Enter Crop Data
+            </h3>
+
+            <p>
+                Enter soil, crop and weather information.
+            </p>
+
+        </div>
+
+
+        <div class="step-line"></div>
+
+
+        <div class="step-card">
+
+            <div class="step-number">
+                03
+            </div>
+
+            <div class="step-icon">
+                🤖
+            </div>
+
+            <h3>
+                AI Prediction
+            </h3>
+
+            <p>
+                Random Forest analyzes the agricultural data.
+            </p>
+
+        </div>
+
+
+        <div class="step-line"></div>
+
+
+        <div class="step-card">
+
+            <div class="step-number">
+                04
+            </div>
+
+            <div class="step-icon">
+                📈
+            </div>
+
+            <h3>
+                Get Results
+            </h3>
+
+            <p>
+                View predicted crop yield and generate reports.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     AI VOICE SECTION
+========================= -->
+
+<section class="voice-home-section">
+
+    <div class="voice-home-content">
+
+        <div class="home-badge">
+            🎙️ SMARTCROP AI
+        </div>
+
+        <h2>
+            Talk to Your
+            <span>AI Farming Assistant</span>
+        </h2>
+
+        <p>
+            Ask questions about crops, soil, weather and
+            agricultural practices using our voice assistant.
+        </p>
+
+        <div class="voice-examples">
+
+            <div>
+                🎙️ "Which crop is suitable for this soil?"
+            </div>
+
+            <div>
+                🎙️ "What affects crop yield?"
+            </div>
+
+            <div>
+                🎙️ "How can I improve my crop production?"
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="voice-home-circle">
+
+        <div class="voice-waves">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        🎙️
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     CALL TO ACTION
+========================= -->
+
+<section class="home-cta">
+
+    <div>
+
+        <h2>
+            Ready to Predict Your Crop Yield?
+        </h2>
+
+        <p>
+            Start using SmartCrop AI today.
+        </p>
+
+    </div>
+
+    {% if session.get('user_id') %}
+
+    <a href="{{ url_for('dashboard') }}" class="cta-button">
+        Open Dashboard →
+    </a>
+
+    {% else %}
+
+    <a href="{{ url_for('register') }}" class="cta-button">
+        Start Now →
+    </a>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

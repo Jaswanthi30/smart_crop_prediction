@@ -1,0 +1,212 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page">
+
+<h1>
+Farmer Dashboard
+</h1>
+
+<p>
+Welcome, {{ session.get('name') }}
+</p>
+
+
+<div class="form-card">
+
+<form
+method="post"
+action="{{ url_for('predict') }}"
+class="grid-form"
+>
+
+
+<select name="crop" required>
+
+<option value="">
+Select Crop
+</option>
+
+<option>Rice</option>
+<option>Wheat</option>
+<option>Maize</option>
+<option>Barley</option>
+<option>Soybean</option>
+
+</select>
+
+
+<input
+name="region"
+placeholder="Region"
+required
+>
+
+
+<select
+name="soil_type"
+required
+>
+
+<option value="">
+Soil Type
+</option>
+
+<option>Clay</option>
+<option>Loam</option>
+<option>Sandy</option>
+
+</select>
+
+
+<input
+name="soil_ph"
+type="number"
+step="0.01"
+placeholder="Soil pH"
+required
+>
+
+
+<input
+name="rainfall"
+type="number"
+step="0.01"
+placeholder="Rainfall (mm)"
+required
+>
+
+
+<input
+name="temperature"
+type="number"
+step="0.01"
+placeholder="Temperature °C"
+required
+>
+
+
+<input
+name="humidity"
+type="number"
+step="0.01"
+placeholder="Humidity %"
+required
+>
+
+
+<input
+name="fertilizer"
+type="number"
+step="0.01"
+placeholder="Fertilizer kg/ha"
+required
+>
+
+
+<select
+name="irrigation"
+required
+>
+
+<option value="">
+Irrigation
+</option>
+
+<option>None</option>
+<option>Drip</option>
+<option>Flood</option>
+<option>Sprinkler</option>
+
+</select>
+
+
+<input
+name="pesticides"
+type="number"
+step="0.01"
+placeholder="Pesticides kg/ha"
+required
+>
+
+
+<input
+name="planting_density"
+type="number"
+step="0.01"
+placeholder="Planting Density"
+required
+>
+
+
+<input
+name="previous_crop"
+placeholder="Previous Crop"
+required
+>
+
+
+<button
+class="button full"
+type="submit"
+>
+
+Predict Crop Yield
+
+</button>
+
+</form>
+
+</div>
+
+
+<h2>
+Recent Predictions
+</h2>
+
+
+<table>
+
+<tr>
+
+<th>Crop</th>
+<th>Region</th>
+<th>Rainfall</th>
+<th>Temperature</th>
+<th>Predicted Yield</th>
+<th>Date</th>
+
+</tr>
+
+
+{% for r in rows %}
+
+<tr>
+
+<td>{{ r.crop }}</td>
+
+<td>{{ r.region }}</td>
+
+<td>{{ r.rainfall }}</td>
+
+<td>{{ r.temperature }}</td>
+
+<td>
+{{ "%.2f"|format(r.predicted_yield) }}
+tons/ha
+</td>
+
+<td>
+{{ r.created_at }}
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+{% endblock %}

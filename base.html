@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}
+        SmartCrop AI
+        {% endblock %}
+    </title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<header class="navbar">
+
+    <div class="brand">
+
+        <div class="brand-icon">
+            🌱
+        </div>
+
+        <div>
+
+            <div class="brand-name">
+                SmartCrop AI
+            </div>
+
+            <div class="brand-subtitle">
+                Smart Agriculture
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <nav class="nav-links">
+
+        <!-- HOME -->
+
+        <a href="{{ url_for('home') }}">
+            🏠 Home
+        </a>
+
+
+        {% if session.get('user_id') %}
+
+        <!-- DASHBOARD -->
+
+        <a href="{{ url_for('dashboard') }}">
+            📊 Dashboard
+        </a>
+
+
+        <!-- REPORTS -->
+
+        <a href="{{ url_for('reports') }}">
+            📑 Reports
+        </a>
+
+
+        <!-- HISTORY -->
+
+        <a href="{{ url_for('history') }}">
+            🕘 History
+        </a>
+
+
+        <!-- USER -->
+
+        <span class="user-name">
+
+            👤
+            {{ session.get('name') }}
+
+        </span>
+
+
+        <!-- LOGOUT -->
+
+        <a href="{{ url_for('logout') }}"
+           class="logout-btn">
+
+            🚪 Logout
+
+        </a>
+
+
+        {% else %}
+
+
+        <!-- LOGIN -->
+
+        <a href="{{ url_for('login') }}">
+            🔐 Login
+        </a>
+
+
+        <!-- REGISTER -->
+
+        <a href="{{ url_for('register') }}"
+           class="register-btn">
+
+            ✨ Register
+
+        </a>
+
+
+        {% endif %}
+
+    </nav>
+
+</header>
+
+
+
+<!-- =====================================================
+     FLASH MESSAGES
+===================================================== -->
+
+<div class="flash-container">
+
+    {% with messages = get_flashed_messages() %}
+
+        {% if messages %}
+
+            {% for message in messages %}
+
+            <div class="flash-message">
+
+                🌿
+
+                {{ message }}
+
+            </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+    {% endwith %}
+
+</div>
+
+
+
+<!-- =====================================================
+     MAIN CONTENT
+===================================================== -->
+
+<main class="main-content">
+
+    {% block content %}
+
+    {% endblock %}
+
+</main>
+
+
+
+<!-- =====================================================
+     VOICE ASSISTANT
+===================================================== -->
+
+{% if session.get('user_id') %}
+
+<div id="voiceBox"
+     class="voice-box">
+
+
+    <!-- HEADER -->
+
+    <div class="voice-header">
+
+        <span>
+            🤖
+        </span>
+
+        <div>
+
+            <strong>
+                SmartCrop AI
+            </strong>
+
+            <small>
+                Voice Assistant
+            </small>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- MICROPHONE -->
+
+    <button
+        id="voiceButton"
+        class="voice-button"
+        type="button">
+
+        🎙️
+
+    </button>
+
+
+
+    <!-- STATUS -->
+
+    <div id="voiceStatus"
+         class="voice-status">
+
+        Tap microphone and speak
+
+    </div>
+
+
+
+    <!-- USER SPEECH -->
+
+    <div id="voiceText"
+         class="voice-text">
+
+    </div>
+
+
+
+    <!-- AI RESPONSE -->
+
+    <div id="voiceReply"
+         class="voice-reply">
+
+    </div>
+
+</div>
+
+{% endif %}
+
+
+
+<!-- =====================================================
+     VOICE JAVASCRIPT
+===================================================== -->
+
+{% if session.get('user_id') %}
+
+<script>
+
+/* =====================================================
+   ELEMENTS
+===================================================== */
+
+const voiceButton =
+    document.getElementById(
+        "voiceButton"
+    );
+
+const voiceStatus =
+    document.getElementById(
+        "voiceStatus"
+    );
+
+const voiceText =
+    document.getElementById(
+        "voiceText"
+    );
+
+const voiceReply =
+    document.getElementById(
+        "voiceReply"
+    );
+
+
+/* =====================================================
+   CHECK BROWSER
+===================================================== */
+
+const SpeechRecognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+
+let recognition = null;
+
+
+if (!SpeechRecognition) {
+
+    voiceStatus.innerHTML =
+        "❌ Speech recognition is not supported. Use Google Chrome.";
+
+    voiceButton.disabled = true;
+
+}
+
+
+/* =====================================================
+   CREATE SPEECH RECOGNITION
+===================================================== */
+
+if (SpeechRecognition) {
+
+    recognition =
+        new SpeechRecognition();
+
+
+    /*
+       Use English India.
+
+       If this causes problems,
+       change it to en-US.
+    */
+
+    recognition.lang =
+        "en-IN";
+
+
+    recognition.continuous =
+        false;
+
+
+    recognition.interimResults =
+        false;
+
+
+    recognition.maxAlternatives =
+        1;
+
+
+    /* =================================================
+       MICROPHONE CLICK
+    ================================================= */
+
+    voiceButton.addEventListener(
+        "click",
+        startListening
+    );
+
+
+    /* =================================================
+       START
+    ================================================= */
+
+    recognition.onstart =
+        function () {
+
+            console.log(
+                "Microphone started"
+            );
+
+
+            voiceButton.classList.add(
+                "listening"
+            );
+
+
+            voiceStatus.innerHTML =
+                "🔴 Listening... Speak now";
+
+
+            voiceText.innerHTML =
+                "";
+
+
+            voiceReply.innerHTML =
+                "";
+
+        };
+
+
+    /* =================================================
+       RESULT
+    ================================================= */
+
+    recognition.onresult =
+        async function(event) {
+
+            console.log(
+                "Speech result received"
+            );
+
+
+            const text =
+                event
+                .results[0][0]
+                .transcript;
+
+
+            console.log(
+                "Recognized:",
+                text
+            );
+
+
+            /* SHOW USER SPEECH */
+
+            voiceText.innerHTML =
+                "<strong>🧑 You:</strong><br>"
+                +
+                escapeHTML(text);
+
+
+            voiceStatus.innerHTML =
+                "🧠 SmartCrop AI is thinking...";
+
+
+            voiceButton.classList.remove(
+                "listening"
+            );
+
+
+            /* =========================================
+               SEND TO FLASK
+            ========================================= */
+
+            try {
+
+                const response =
+                    await fetch(
+                        "/voice-command",
+                        {
+
+                            method: "POST",
+
+                            headers: {
+
+                                "Content-Type":
+                                    "application/json"
+
+                            },
+
+                            body:
+                                JSON.stringify({
+
+                                    message:
+                                        text
+
+                                })
+
+                        }
+                    );
+
+
+                /* =====================================
+                   CHECK RESPONSE
+                ===================================== */
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        "Server returned "
+                        +
+                        response.status
+                    );
+
+                }
+
+
+                const data =
+                    await response.json();
+
+
+                console.log(
+                    "AI response:",
+                    data
+                );
+
+
+                /* =====================================
+                   SUCCESS
+                ===================================== */
+
+                if (data.success) {
+
+
+                    voiceReply.innerHTML =
+                        "<strong>🤖 SmartCrop AI:</strong><br>"
+                        +
+                        escapeHTML(
+                            data.reply
+                        );
+
+
+                    voiceStatus.innerHTML =
+                        "✅ Response ready";
+
+
+                    /* =================================
+                       AI SPEAKS
+                    ================================= */
+
+                    speakAI(
+                        data.reply
+                    );
+
+
+                }
+
+                else {
+
+
+                    voiceReply.innerHTML =
+                        "❌ "
+                        +
+                        escapeHTML(
+                            data.message ||
+                            "Unable to process."
+                        );
+
+
+                    voiceStatus.innerHTML =
+                        "Please try again";
+
+                }
+
+            }
+
+            catch (error) {
+
+
+                console.error(
+                    "Voice server error:",
+                    error
+                );
+
+
+                voiceReply.innerHTML =
+                    "❌ Unable to connect to SmartCrop AI.";
+
+
+                voiceStatus.innerHTML =
+                    "Please try again";
+
+            }
+
+        };
+
+
+    /* =================================================
+       SPEECH END
+    ================================================= */
+
+    recognition.onend =
+        function () {
+
+            console.log(
+                "Microphone stopped"
+            );
+
+
+            voiceButton.classList.remove(
+                "listening"
+            );
+
+        };
+
+
+    /* =================================================
+       SPEECH ERROR
+    ================================================= */
+
+    recognition.onerror =
+        function(event) {
+
+
+            console.error(
+                "Speech error:",
+                event.error
+            );
+
+
+            voiceButton.classList.remove(
+                "listening"
+            );
+
+
+            /* -----------------------------------------
+               NO SPEECH
+            ----------------------------------------- */
+
+            if (
+                event.error ===
+                "no-speech"
+            ) {
+
+                voiceStatus.innerHTML =
+                    "❌ No speech detected. Speak clearly.";
+
+            }
+
+
+            /* -----------------------------------------
+               MICROPHONE PERMISSION
+            ----------------------------------------- */
+
+            else if (
+                event.error ===
+                "not-allowed"
+            ) {
+
+                voiceStatus.innerHTML =
+                    "🔒 Microphone permission denied.";
+
+            }
+
+
+            /* -----------------------------------------
+               MICROPHONE PROBLEM
+            ----------------------------------------- */
+
+            else if (
+                event.error ===
+                "audio-capture"
+            ) {
+
+                voiceStatus.innerHTML =
+                    "🎤 Microphone not available.";
+
+            }
+
+
+            /* -----------------------------------------
+               NETWORK
+            ----------------------------------------- */
+
+            else if (
+                event.error ===
+                "network"
+            ) {
+
+                voiceStatus.innerHTML =
+                    "🌐 Browser speech service unavailable.";
+
+            }
+
+
+            /* -----------------------------------------
+               ABORTED
+            ----------------------------------------- */
+
+            else if (
+                event.error ===
+                "aborted"
+            ) {
+
+                voiceStatus.innerHTML =
+                    "⏹️ Listening stopped.";
+
+            }
+
+
+            /* -----------------------------------------
+               OTHER ERROR
+            ----------------------------------------- */
+
+            else {
+
+                voiceStatus.innerHTML =
+                    "❌ Speech error: "
+                    +
+                    event.error;
+
+            }
+
+        };
+
+}
+
+
+
+/* =====================================================
+   START LISTENING
+===================================================== */
+
+function startListening() {
+
+
+    if (!recognition) {
+
+        voiceStatus.innerHTML =
+            "❌ Speech recognition unavailable.";
+
+        return;
+
+    }
+
+
+    /* Clear previous result */
+
+    voiceText.innerHTML =
+        "";
+
+    voiceReply.innerHTML =
+        "";
+
+
+    voiceStatus.innerHTML =
+        "🎙️ Preparing microphone...";
+
+
+    /*
+       Stop previous recognition
+       if it is still running.
+    */
+
+    try {
+
+        recognition.stop();
+
+    }
+
+    catch(error) {
+
+        console.log(
+            "No previous recognition."
+        );
+
+    }
+
+
+    /*
+       Small delay prevents
+       "recognition already started"
+       error.
+    */
+
+    setTimeout(
+        function() {
+
+            try {
+
+                recognition.start();
+
+            }
+
+            catch(error) {
+
+                console.error(
+                    error
+                );
+
+
+                voiceStatus.innerHTML =
+                    "❌ Could not start microphone.";
+
+            }
+
+        },
+        300
+    );
+
+}
+
+
+
+/* =====================================================
+   AI TEXT TO SPEECH
+===================================================== */
+
+function speakAI(text) {
+
+
+    /*
+       Check browser support
+    */
+
+    if (
+        !(
+            "speechSynthesis"
+            in window
+        )
+    ) {
+
+        console.log(
+            "Text-to-speech unavailable"
+        );
+
+        return;
+
+    }
+
+
+    /*
+       Stop previous speech
+    */
+
+    window.speechSynthesis.cancel();
+
+
+    /*
+       Create speech
+    */
+
+    const speech =
+        new SpeechSynthesisUtterance(
+            text
+        );
+
+
+    /*
+       Language
+    */
+
+    speech.lang =
+        "en-IN";
+
+
+    /*
+       Speed
+    */
+
+    speech.rate =
+        0.95;
+
+
+    /*
+       Pitch
+    */
+
+    speech.pitch =
+        1;
+
+
+    /*
+       Volume
+    */
+
+    speech.volume =
+        1;
+
+
+    /*
+       Speak
+    */
+
+    window.speechSynthesis.speak(
+        speech
+    );
+
+}
+
+
+
+/* =====================================================
+   ESCAPE HTML
+===================================================== */
+
+function escapeHTML(text) {
+
+
+    const div =
+        document.createElement(
+            "div"
+        );
+
+
+    div.textContent =
+        text;
+
+
+    return div.innerHTML;
+
+}
+
+</script>
+
+{% endif %}
+
+
+
+<!-- =====================================================
+     EXTRA PAGE SCRIPTS
+===================================================== -->
+
+{% block scripts %}
+
+{% endblock %}
+
+
+
+</body>
+
+</html>

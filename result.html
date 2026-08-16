@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="result-card">
+
+<p class="tag">
+PREDICTION RESULT
+</p>
+
+<h1>
+{{ data["Crop"] }} Yield
+</h1>
+
+<div class="yield">
+
+{{ "%.2f"|format(prediction) }}
+
+<span>
+tons / hectare
+</span>
+
+</div>
+
+<p>
+Predicted using soil, weather and
+farm-management information.
+</p>
+
+
+<a
+class="button"
+href="{{ url_for('dashboard') }}"
+>
+New Prediction
+</a>
+
+
+<a
+class="button secondary"
+href="{{ url_for('reports') }}"
+>
+View Reports
+</a>
+
+</div>
+
+{% endblock %}

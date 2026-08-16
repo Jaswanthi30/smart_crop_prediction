@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page">
+
+<h1>
+Prediction Reports
+</h1>
+
+
+<table>
+
+<tr>
+
+<th>Crop</th>
+<th>Soil</th>
+<th>Rainfall</th>
+<th>Temperature</th>
+<th>Humidity</th>
+<th>Yield</th>
+<th>Date</th>
+
+</tr>
+
+
+{% for r in rows %}
+
+<tr>
+
+<td>
+{{ r.crop }}
+</td>
+
+<td>
+{{ r.soil_type }}
+/
+pH {{ r.soil_ph }}
+</td>
+
+<td>
+{{ r.rainfall }}
+</td>
+
+<td>
+{{ r.temperature }}
+</td>
+
+<td>
+{{ r.humidity }}
+</td>
+
+<td>
+<b>
+{{ "%.2f"|format(r.predicted_yield) }}
+</b>
+tons/ha
+</td>
+
+<td>
+{{ r.created_at }}
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+{% endblock %}
